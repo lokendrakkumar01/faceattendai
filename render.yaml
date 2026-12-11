@@ -29,3 +29,17 @@ services:
         generateValue: true
       - key: MAX_MEDIA_MB
         value: 25
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BIOMETRIC_ENCRYPTION_KEY
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: OFFICE_START
+        value: '09:15'
+      - key: GRACE_MINUTES
+        value: 15
+      - key: FACE_MATCH_THRESHOLD
+        value: 0.50
