@@ -15,6 +15,13 @@ class Settings(BaseSettings):
     imagekit_url_endpoint: str = ''
     media_upload_token: str = ''
     max_media_mb: int = 25
+    admin_email: str = ''
+    admin_password: str = ''
+    biometric_encryption_key: str = ''
+    timezone: str = 'Asia/Kolkata'
+    office_start: str = '09:15'
+    grace_minutes: int = 15
+    face_match_threshold: float = 0.50
 
 
 settings = Settings()
