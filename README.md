@@ -31,3 +31,9 @@ Visit `http://127.0.0.1:8000`. Image upload API: `POST /api/media/upload` with m
 ## Configuration keys
 
 See `.env.example`. Required Render secrets are `MONGODB_URL`, `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`, `IMAGEKIT_URL_ENDPOINT`, and `SECRET_KEY`. Keep all credentials in Render's Environment dashboard or local `.env`, not source files.
+
+## Admin and live user portals
+
+The Admin portal is `/admin` (also `/`) and the User attendance portal is `/user/attendance`. For production, set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `BIOMETRIC_ENCRYPTION_KEY` in Render. On first startup the app creates the admin account if that email is not already present. Use a unique long admin password. Generate a Fernet key locally with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` and add it as a Render secret. The browser camera captures enrollment samples and check-in frames; raw frames are processed in memory and not stored in MongoDB/ImageKit. MongoDB stores only encrypted face templates and attendance metadata. InsightFace downloads its `buffalo_l` model on first face use; allow deployment outbound access and adequate startup/request time. The admin portal enrolls each user from at least three webcam samples. The user portal asks for an employee ID, captures one live frame, verifies against the saved template, then records one check-in per local workday. Set `OFFICE_START`, `GRACE_MINUTES`, `TIMEZONE`, and `FACE_MATCH_THRESHOLD` for the organization.
+
+Face matching is not a certified liveness/presentation-attack defense; the interface does not claim otherwise. Provide supervised manual fallback before using in a real attendance setting.
