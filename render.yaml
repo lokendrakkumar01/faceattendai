@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: faceattendai
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_ORIGIN
+        fromService:
+          type: web
+          name: faceattendai
+          property: host
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_DATABASE
+        value: faceattend
+      - key: IMAGEKIT_ID
+        sync: false
+      - key: IMAGEKIT_PUBLIC_KEY
+        sync: false
+      - key: IMAGEKIT_PRIVATE_KEY
+        sync: false
+      - key: IMAGEKIT_URL_ENDPOINT
+        sync: false
+      - key: MEDIA_UPLOAD_TOKEN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MAX_MEDIA_MB
+        value: 25
