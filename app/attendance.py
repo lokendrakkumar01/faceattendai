@@ -5,7 +5,6 @@ from jose import JWTError, jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from pymongo.errors import DuplicateKeyError, PyMongoError
-from sqlalchemy.util import deprecated
 from app.config import settings
 from app.database import get_database
 from app import face
