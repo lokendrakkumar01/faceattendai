@@ -2,7 +2,7 @@ services:
   - type: web
     name: faceattendai
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -11,11 +11,6 @@ services:
         value: 3.12.8
       - key: ENVIRONMENT
         value: production
-      - key: FRONTEND_ORIGIN
-        fromService:
-          type: web
-          name: faceattendai
-          property: host
       - key: MONGODB_URL
         sync: false
       - key: MONGODB_DATABASE
